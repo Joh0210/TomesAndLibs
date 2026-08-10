@@ -1,0 +1,43 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="tnl"
+version="1.0"
+displayName="Tomes And Libs"
+credits=""
+authors="Joh0210"
+logoFile="tnl.png"
+description='''
+A lib mod for Dragon Magic & Relics and Factions & Curiosities
+'''
+
+
+[[dependencies.tnl]]
+modId="forge"
+mandatory=true
+versionRange="[47.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tnl]]
+modId="mna"
+mandatory=true
+versionRange="[3.1.11,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tnl]]
+modId="curios"
+mandatory=true
+versionRange="[5.4.7,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tnl]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"
