@@ -53,13 +53,13 @@ public interface IDragonMagicItem {
 
     @OnlyIn(Dist.CLIENT)
     default void tooltipAddition(@NotNull List<Component> tooltip){
-        MutableComponent combined = Component.translatable("dmnr.dragonmagic.prefix").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GOLD);
+        MutableComponent combined = Component.translatable("tnl.dragonmagic.prefix").withStyle(ChatFormatting.ITALIC).withStyle(ChatFormatting.GOLD);
         if(this.hasDragonMagic()){
             if(this.isEnabled()) {
                 combined.append(Component.translatable(this.dragonMagicID()).withStyle(ChatFormatting.GRAY));
             }else{
                 combined.append(Component.translatable(this.dragonMagicID()).withStyle(ChatFormatting.STRIKETHROUGH).withStyle(ChatFormatting.GRAY));
-                combined.append(Component.translatable("dmnr.dragonmagic.disabled").withStyle(ChatFormatting.DARK_RED));
+                combined.append(Component.translatable("tnl.dragonmagic.disabled").withStyle(ChatFormatting.DARK_RED));
             }
         } else {
             combined.append(Component.translatable(this.dragonMagicID()).withStyle(style -> style.withFont(new ResourceLocation("minecraft", "alt"))).withStyle(ChatFormatting.GRAY));

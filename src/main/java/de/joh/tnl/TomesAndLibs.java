@@ -1,11 +1,9 @@
 package de.joh.tnl;
 
-import com.mna.api.guidebook.RegisterGuidebooksEvent;
 import com.mojang.logging.LogUtils;
 import de.joh.tnl.networking.ModMessages;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -38,14 +36,5 @@ public class TomesAndLibs {
         event.enqueueWork(ModMessages::register);
 
         LOGGER.info(MOD_ID + ": init");
-    }
-
-    /**
-     * Registration of the ingame guide. Called by the game itself.
-     */
-    @SubscribeEvent
-    public void onRegisterGuidebooks(final RegisterGuidebooksEvent event) {
-        event.getRegistry().addGuidebookPath(RLoc.create("guide"));
-        // event.getRegistry().registerGuidebookCategory("dmnr_armorupgrades", RLoc.create("upgrade_seal_angel_flight"));
     }
 }
