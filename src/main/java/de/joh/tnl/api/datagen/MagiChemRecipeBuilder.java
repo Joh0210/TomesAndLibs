@@ -25,13 +25,12 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
 /**
- * Base of the builders for the recipes of MagiChem. They are only loaded if MagiChem is installed, so MagiChem stays an
- * optional dependency: neither Tomes And Libs nor the mod using these builders compiles against it.
+ * Base of the builders for the recipes of MagiChem, which stays an optional dependency that nothing compiles against.
  * <p>
  * MagiChem is not loaded during the data run (its own data generators break it), so its materia and items are checked
- * against its jar instead of the registries. The {@code build.gradle} of the mod using these builders passes the path
- * of the jar as the system property {@value #MAGICHEM_JAR_PROPERTY} of its data run, so the check always matches the
- * MagiChem version it develops against. With ModDevGradle:
+ * against its jar instead of the registries. The data run gets the path of the jar as the system property
+ * {@value #MAGICHEM_JAR_PROPERTY}, so the check always matches the MagiChem version the mod develops against. With
+ * ModDevGradle:
  * <pre>{@code
  * configurations {
  *     magichemData {
@@ -45,8 +44,8 @@ import java.util.zip.ZipFile;
  * legacyForge.runs.data.systemProperties.put('tnl.magichem_jar',
  *         configurations.magichemData.elements.map { it.first().asFile.absolutePath })
  * }</pre>
- * The jar is only read once a MagiChem recipe is validated, so mods without MagiChem recipes need none of this.
- * @param <T> type of the concrete builder, returned by the fluent methods
+ * Mods without MagiChem recipes need none of this, the jar is only read when a MagiChem recipe is validated.
+ * @param <T> type of the concrete builder
  * @author Joh0210
  */
 public abstract class MagiChemRecipeBuilder<T extends MagiChemRecipeBuilder<T>> extends ModRecipeBuilder<T> {
@@ -141,7 +140,7 @@ public abstract class MagiChemRecipeBuilder<T extends MagiChemRecipeBuilder<T>> 
         Set<ResourceLocation> materia = new HashSet<>();
         Set<ResourceLocation> items = new HashSet<>();
         try (ZipFile jar = new ZipFile(jarPath)) {
-            // The files MagiChem registers its materia from
+            // The files MagiChem itself registers its materia from
             readMateria(jar, "data/magichem/generator/essentia.json", "essentia", "essentia_", materia);
             readMateria(jar, "data/magichem/generator/admixtures.json", "admixtures", "admixture_", materia);
 

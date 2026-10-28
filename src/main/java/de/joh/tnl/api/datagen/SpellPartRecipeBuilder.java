@@ -14,10 +14,8 @@ import java.util.function.Consumer;
 
 /**
  * Builder for the recipes of the spell components ({@code mna:component}) and shapes ({@code mna:shape}) of Mana and
- * Artifice. A spell part is not an item, so {@code quantity} is not written.
- * <p>
- * The recipe ID is always the registry ID of the spell part: M&A takes the tier of a spell part from the recipe with
- * that ID, and the Codex finds the recipe by it.
+ * Artifice. The recipe ID is always the registry ID of the spell part: M&A takes the tier of a spell part from the
+ * recipe with that ID, and the Codex finds the recipe by it.
  * @author Joh0210
  */
 public class SpellPartRecipeBuilder extends ItemAndPatternRecipeBuilder<SpellPartRecipeBuilder> {
@@ -51,9 +49,6 @@ public class SpellPartRecipeBuilder extends ItemAndPatternRecipeBuilder<SpellPar
         super.save(writer, outputId(), existingFileHelper);
     }
 
-    /**
-     * @throws IllegalStateException if {@code id} is not the registry ID of the spell part
-     */
     @Override
     public void save(Consumer<FinishedRecipe> writer, ResourceLocation id, ExistingFileHelper existingFileHelper) {
         if (!id.equals(outputId())) {

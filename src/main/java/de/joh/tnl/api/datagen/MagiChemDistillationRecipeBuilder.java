@@ -12,9 +12,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Builder for the distillation recipes of MagiChem ({@code magichem:distillation_fabrication}): the Distillery breaks the
- * {@code object} down into the materia of {@code components}. The same recipe also allows fabricating the object from
- * them, unless the wisdom is {@value #DISTILL_ONLY}, the default here.
+ * Builder for the distillation recipes of MagiChem ({@code magichem:distillation_fabrication}). The same recipe also
+ * allows fabricating the object from its materia, unless the wisdom is {@value #DISTILL_ONLY}, the default here.
  * @author Joh0210
  */
 public class MagiChemDistillationRecipeBuilder extends MagiChemRecipeBuilder<MagiChemDistillationRecipeBuilder> {
@@ -34,7 +33,7 @@ public class MagiChemDistillationRecipeBuilder extends MagiChemRecipeBuilder<Mag
     }
 
     /**
-     * Where the object comes from, written as the bitmask {@code categories} ({@code DistillationFabricationRecipe.FLAG_*}).
+     * {@code DistillationFabricationRecipe.FLAG_*}
      */
     public enum Category {
         CRAFTABLE(1),
@@ -73,9 +72,6 @@ public class MagiChemDistillationRecipeBuilder extends MagiChemRecipeBuilder<Mag
         return this;
     }
 
-    /**
-     * @param outputRate share of the materia that is produced
-     */
     public MagiChemDistillationRecipeBuilder outputRate(float outputRate) {
         this.outputRate = outputRate;
         return this;

@@ -29,9 +29,6 @@ public final class ManaweavePatterns {
     private ManaweavePatterns() {
     }
 
-    /**
-     * For patterns without a constant, e.g. those added by other mods or data packs.
-     */
     public static ResourceLocation pattern(String name) {
         return new ResourceLocation("mna", "manaweave_patterns/" + name);
     }

@@ -9,7 +9,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
- * Checks for the data generators that fail the data run instead of silently generating incomplete data.
+ * Checks that fail the data run instead of silently generating incomplete data.
  * @author Joh0210
  */
 public final class DataGenValidation {
@@ -19,10 +19,7 @@ public final class DataGenValidation {
     /**
      * Fails if an entry of the mod is registered, but not listed. Data generators that iterate the listed registers
      * would otherwise skip it, e.g. because a new {@code DeferredRegister} was not added to the list.
-     * @param modId namespace of the checked entries
      * @param registersMethod where the registers are listed, named in the error message
-     * @param registered e.g. {@code ForgeRegistries.ITEMS.getKeys()}
-     * @param listed the entries of the listed registers
      */
     public static void validateRegisters(String modId, String registersMethod, Set<ResourceLocation> registered,
                                          Stream<? extends RegistryObject<?>> listed) {

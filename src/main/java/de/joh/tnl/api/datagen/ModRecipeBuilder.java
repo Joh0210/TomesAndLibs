@@ -20,13 +20,10 @@ import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * Base of the recipe builders for recipe types of other mods (Mana and Artifice, MagiChem), shared by the mods that
- * build on Tomes And Libs. {@link #save} collects all problems of a recipe before it fails the data run, and wraps the
- * recipe in {@code forge:conditional} if it has conditions.
- * <p>
- * The {@code type} is written directly instead of being taken from the serializer, because the serializers of mods that
- * are not loaded during the data run (MagiChem) are not registered. No recipe advancements are generated.
- * @param <T> type of the concrete builder, returned by the fluent methods
+ * Base of the recipe builders for recipe types of other mods. The {@code type} is written directly instead of being
+ * taken from the serializer, because the serializers of mods that are not loaded during the data run (MagiChem) are
+ * not registered.
+ * @param <T> type of the concrete builder
  * @author Joh0210
  */
 public abstract class ModRecipeBuilder<T extends ModRecipeBuilder<T>> {
@@ -49,9 +46,6 @@ public abstract class ModRecipeBuilder<T extends ModRecipeBuilder<T>> {
         return type;
     }
 
-    /**
-     * The recipe is only loaded if the mod is installed.
-     */
     public T whenModLoaded(String modId) {
         conditions.add(new ModLoadedCondition(modId));
         return self();
@@ -64,9 +58,6 @@ public abstract class ModRecipeBuilder<T extends ModRecipeBuilder<T>> {
      */
     protected abstract void serialize(JsonObject json);
 
-    /**
-     * @throws IllegalStateException with all problems if the recipe is invalid
-     */
     public void save(Consumer<FinishedRecipe> writer, ResourceLocation id, ExistingFileHelper existingFileHelper) {
         List<String> problems = new ArrayList<>();
         validate(problems, existingFileHelper);

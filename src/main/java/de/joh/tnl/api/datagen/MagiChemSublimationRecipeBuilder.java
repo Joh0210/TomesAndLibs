@@ -11,10 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Builder for the sublimation recipes of MagiChem ({@code magichem:sublimation}): the Alchemical Nexus crafts the
- * {@code object} in stages, each consuming items, materia and experience.
- * <p>
- * MagiChem reads a {@code tag} in {@code components}, but ignores it, so only single items are supported.
+ * Builder for the sublimation recipes of MagiChem ({@code magichem:sublimation}). MagiChem reads a {@code tag} in
+ * {@code components}, but ignores it, so only single items are supported.
  * @author Joh0210
  */
 public class MagiChemSublimationRecipeBuilder extends MagiChemRecipeBuilder<MagiChemSublimationRecipeBuilder> {
@@ -56,7 +54,7 @@ public class MagiChemSublimationRecipeBuilder extends MagiChemRecipeBuilder<Magi
     }
 
     /**
-     * Starts the next stage, the following items and materia belong to it.
+     * The following items and materia belong to this stage.
      */
     public MagiChemSublimationRecipeBuilder stage(int experience) {
         stages.add(new Stage(experience, new ArrayList<>(), new ArrayList<>()));

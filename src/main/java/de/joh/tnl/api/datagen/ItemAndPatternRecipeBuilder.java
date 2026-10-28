@@ -17,11 +17,9 @@ import java.util.List;
 
 /**
  * Base of the builders for the Mana and Artifice recipes that consist of items and manaweaving patterns
- * ({@code com.mna.recipes.ItemAndPatternRecipe}).
- * <p>
- * M&A resolves an entry of {@code items} as an item if one with that ID exists and as an item tag otherwise, so tags are
- * written without {@code #}. A crafting station without patterns ({@code maxPatterns} 0) gets no {@code patterns}.
- * @param <T> type of the concrete builder, returned by the fluent methods
+ * ({@code com.mna.recipes.ItemAndPatternRecipe}). M&A resolves an entry of {@code items} as an item if one with that ID
+ * exists and as an item tag otherwise, so tags are written without {@code #}.
+ * @param <T> type of the concrete builder
  * @author Joh0210
  */
 public abstract class ItemAndPatternRecipeBuilder<T extends ItemAndPatternRecipeBuilder<T>> extends ModRecipeBuilder<T> {
@@ -34,8 +32,8 @@ public abstract class ItemAndPatternRecipeBuilder<T extends ItemAndPatternRecipe
     private final List<ResourceLocation> patterns = new ArrayList<>();
 
     /**
-     * @param maxItems limit of the crafting station, M&A ignores further entries
-     * @param maxPatterns limit of the crafting station, M&A ignores further entries
+     * @param maxItems limit of the crafting station, M&A silently ignores further entries
+     * @param maxPatterns limit of the crafting station, 0 if it uses no patterns
      */
     protected ItemAndPatternRecipeBuilder(ResourceLocation type, int tier, int maxItems, int maxPatterns) {
         super(type);
@@ -84,23 +82,17 @@ public abstract class ItemAndPatternRecipeBuilder<T extends ItemAndPatternRecipe
     }
 
     /**
-     * @param patterns {@code mna:manaweave_patterns/<name>}, drawn in this order
+     * Unlike the items, the patterns have to be drawn in this order.
      */
     public T patterns(ResourceLocation... patterns) {
         this.patterns.addAll(List.of(patterns));
         return self();
     }
 
-    /**
-     * Writes {@code output} and the fields that belong to it.
-     */
     protected abstract void serializeOutput(JsonObject json);
 
     protected abstract void validateOutput(List<String> problems);
 
-    /**
-     * Writes the fields that follow {@code items} and {@code patterns}.
-     */
     protected void serializeAdditionalData(JsonObject json) {
     }
 
@@ -125,9 +117,6 @@ public abstract class ItemAndPatternRecipeBuilder<T extends ItemAndPatternRecipe
         serializeAdditionalData(json);
     }
 
-    /**
-     * Not checked: whether the faction exists and whether the tags contain items.
-     */
     @Override
     protected void validate(List<String> problems, ExistingFileHelper existingFileHelper) {
         if (!ForgeRegistries.RECIPE_SERIALIZERS.containsKey(type())) {

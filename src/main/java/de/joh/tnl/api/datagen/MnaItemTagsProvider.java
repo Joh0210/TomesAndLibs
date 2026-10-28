@@ -26,8 +26,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
 /**
- * Base of the item tags providers of mods with curios and relics: the Curios slot tags come from a
- * {@link CurioRegistry}, {@code mna:relics} contains every item of the mod that implements {@link IRelic}.
+ * Base of the item tags providers of mods with curios and relics.
  * @author Joh0210
  */
 public abstract class MnaItemTagsProvider extends ItemTagsProvider {
@@ -40,18 +39,13 @@ public abstract class MnaItemTagsProvider extends ItemTagsProvider {
     }
 
     /**
-     * Adds every curio to the item tag of its slot.
      * @param curioSlots see {@link CurioRegistry#getSlots()}
-     * @param modItems every item of the mod, checked for curios without a slot
      */
     protected void addCurioSlotTags(Map<RegistryObject<Item>, CurioSlot> curioSlots, Collection<Item> modItems) {
         validateCurioSlots(curioSlots, modItems);
         curioSlots.forEach((item, slot) -> tag(slot.getTag()).add(item.get()));
     }
 
-    /**
-     * Adds every item that implements {@link IRelic} to {@code mna:relics}.
-     */
     protected void addRelicTag(Collection<Item> modItems) {
         tag(RELICS).add(modItems.stream().filter(item -> item instanceof IRelic).toArray(Item[]::new));
     }

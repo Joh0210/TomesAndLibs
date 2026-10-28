@@ -14,7 +14,7 @@ import java.util.Objects;
 import java.util.stream.Stream;
 
 /**
- * Base of the item model providers that give items without a special model one by their type: block items use the
+ * Base of the item model providers that give every item without a special model a default one: block items use the
  * model of their block, all others a flat model with the texture {@code item/<item_id>}.
  * @author Joh0210
  */
@@ -27,17 +27,13 @@ public abstract class DefaultItemModelProvider extends ItemModelProvider {
     }
 
     /**
-     * Generates the {@link #defaultItem default model} of every item that has no model yet, so it must be called after
-     * the special models.
+     * Must be called after the special models, it skips every item that already has a model.
      */
     protected void defaultModels(Stream<RegistryObject<Item>> items) {
         items.filter(item -> !generatedModels.containsKey(item.getId().withPrefix(ITEM_FOLDER + "/")))
                 .forEach(item -> defaultItem(item.get()));
     }
 
-    /**
-     * Override to give further item types their own default model.
-     */
     protected void defaultItem(Item item) {
         ResourceLocation id = Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(item));
 
@@ -49,9 +45,6 @@ public abstract class DefaultItemModelProvider extends ItemModelProvider {
         }
     }
 
-    /**
-     * A flat model held like a tool, with the texture {@code item/<item_id>}.
-     */
     protected void handheldItem(RegistryObject<Item> item) {
         ResourceLocation id = item.getId();
         getBuilder(id.getPath())
