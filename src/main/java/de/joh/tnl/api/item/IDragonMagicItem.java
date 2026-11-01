@@ -40,6 +40,14 @@ public interface IDragonMagicItem {
 
     default void onDMDiscard(ItemStack itemStack, Player entity) {}
 
+    /**
+     * Only for items of other mods ({@link DragonMagicRegistry}): false if the item gets no enchantment glint while its
+     * Dragon Magic is active, e.g. because it already uses its own glint to show something else.
+     */
+    default boolean hasDragonMagicGlint(ItemStack itemStack) {
+        return true;
+    }
+
     @OnlyIn(Dist.CLIENT)
     default boolean hasDragonMagic(){
         return ClientCurioBoost.isEnabled();

@@ -2,11 +2,11 @@ package de.joh.tnl.event;
 
 import de.joh.tnl.TomesAndLibs;
 import de.joh.tnl.api.event.DragonMagicChangeEvent;
+import de.joh.tnl.api.item.DragonMagicRegistry;
 import de.joh.tnl.api.item.IDragonMagicItem;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -22,38 +22,26 @@ import top.theillusivec4.curios.api.event.CurioChangeEvent;
 public class CommonEventHandler {
     @SubscribeEvent
     public static void onLivingEquipmentChange(LivingEquipmentChangeEvent event){
-        LivingEntity entity = event.getEntity();
-        if(entity != null && event.getSlot().getType() == EquipmentSlot.Type.ARMOR){
-            Item fromItem = event.getFrom().getItem();
-            Item toItem = event.getTo().getItem();
-
-            if(entity instanceof Player player){
-                if(fromItem instanceof IDragonMagicItem){
-                    ((IDragonMagicItem)fromItem).onDMDiscard(event.getFrom(), player);
-                }
-
-                if(toItem instanceof IDragonMagicItem && ((IDragonMagicItem)toItem).hasDragonMagic(player)){
-                    ((IDragonMagicItem)toItem).onDMEquip(event.getTo(), player);
-                }
-            }
+        if(event.getSlot().getType() == EquipmentSlot.Type.ARMOR){
+            onEquipmentChange(event.getEntity(), event.getFrom(), event.getTo());
         }
     }
 
     @SubscribeEvent
     public static void onLivingEquipmentChange(CurioChangeEvent event){
-        LivingEntity entity = event.getEntity();
-        if(entity != null){
-            Item fromItem = event.getFrom().getItem();
-            Item toItem = event.getTo().getItem();
+        onEquipmentChange(event.getEntity(), event.getFrom(), event.getTo());
+    }
 
-            if(entity instanceof Player player){
-                if(fromItem instanceof IDragonMagicItem){
-                    ((IDragonMagicItem)fromItem).onDMDiscard(event.getFrom(), player);
-                }
+    private static void onEquipmentChange(LivingEntity entity, ItemStack from, ItemStack to){
+        if(entity instanceof Player player){
+            IDragonMagicItem fromDragonMagic = DragonMagicRegistry.get(from);
+            if(fromDragonMagic != null){
+                fromDragonMagic.onDMDiscard(from, player);
+            }
 
-                if(toItem instanceof IDragonMagicItem && ((IDragonMagicItem)toItem).hasDragonMagic(player)){
-                    ((IDragonMagicItem)toItem).onDMEquip(event.getTo(), player);
-                }
+            IDragonMagicItem toDragonMagic = DragonMagicRegistry.get(to);
+            if(toDragonMagic != null && toDragonMagic.hasDragonMagic(player)){
+                toDragonMagic.onDMEquip(to, player);
             }
         }
     }
@@ -64,24 +52,22 @@ public class CommonEventHandler {
 
         CuriosApi.getCuriosInventory(player).ifPresent(curiosProvider -> curiosProvider.getCurios().forEach((identifier, stackHandler) -> {
             for (int k = 0; k < stackHandler.getSlots(); k++) {
-                ItemStack stack = stackHandler.getStacks().getStackInSlot(k);
-                if (stack.getItem() instanceof IDragonMagicItem dragonMagicItem) {
-                    if (event.enabling) {
-                        dragonMagicItem.onDMEquip(stack, player);
-                    } else {
-                        dragonMagicItem.onDMDiscard(stack, player);
-                    }
-                }
+                onDragonMagicChange(stackHandler.getStacks().getStackInSlot(k), player, event.enabling);
             }
         }));
 
         for (ItemStack stack : player.getArmorSlots()) {
-            if (stack.getItem() instanceof IDragonMagicItem dragonMagicItem) {
-                if (event.enabling) {
-                    dragonMagicItem.onDMEquip(stack, player);
-                } else {
-                    dragonMagicItem.onDMDiscard(stack, player);
-                }
+            onDragonMagicChange(stack, player, event.enabling);
+        }
+    }
+
+    private static void onDragonMagicChange(ItemStack stack, Player player, boolean enabling){
+        IDragonMagicItem dragonMagic = DragonMagicRegistry.get(stack);
+        if (dragonMagic != null) {
+            if (enabling) {
+                dragonMagic.onDMEquip(stack, player);
+            } else {
+                dragonMagic.onDMDiscard(stack, player);
             }
         }
     }
