@@ -2,6 +2,7 @@ package de.joh.tnl.event;
 
 import de.joh.tnl.TomesAndLibs;
 import de.joh.tnl.api.event.DragonMagicChangeEvent;
+import de.joh.tnl.api.item.CurioFamilies;
 import de.joh.tnl.api.item.DragonMagicRegistry;
 import de.joh.tnl.api.item.IDragonMagicItem;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -13,6 +14,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.event.CurioChangeEvent;
+import top.theillusivec4.curios.api.event.CurioEquipEvent;
 
 /**
  * These event handlers take care of processing events which are on the server and client. (No damage events)
@@ -30,6 +32,15 @@ public class CommonEventHandler {
     @SubscribeEvent
     public static void onLivingEquipmentChange(CurioChangeEvent event){
         onEquipmentChange(event.getEntity(), event.getFrom(), event.getTo());
+    }
+
+    /**
+     * Only one curio of each family can be worn at a time.
+     * @see CurioFamilies
+     */
+    @SubscribeEvent
+    public static void onCurioEquip(CurioEquipEvent event){
+        CurioFamilies.eventHandleEquip(event);
     }
 
     private static void onEquipmentChange(LivingEntity entity, ItemStack from, ItemStack to){

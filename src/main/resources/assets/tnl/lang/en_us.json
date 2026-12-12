@@ -1,4 +1,6 @@
 {
   "tnl.dragonmagic.prefix": "Dragon Magic: ",
-  "tnl.dragonmagic.disabled": " (Disabled)"
+  "tnl.dragonmagic.disabled": " (Disabled)",
+  "tnl.unique_curio": "Only one can be worn as a curio at a time.",
+  "tnl.unique_curio.family": "Cannot be worn as a curio together with %s."
 }

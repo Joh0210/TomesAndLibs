@@ -7,6 +7,8 @@ This library allows developers to create "Dragon Magic Items" within various mod
 
 ## Features
 - **API for Items:** Base classes and interfaces for creating magical tomes, scrolls, and other curiosities.
+- **Curio Families:** `CurioRegistry` lets a mod define which curios cannot be worn together (e.g. the tiers of one item); the library checks it when a curio is equipped and adds the tooltip line.
+- **Damage Adjustment:** `IDamageAdjustmentItem` lets curios scale the damage their wearer deals or takes; the library applies the adjustments itself.
 
 ## Related Mods
 - [Dragon Magic and Relics](https://github.com/Joh0210/DragonMagicAndRelics)

@@ -2,6 +2,7 @@ package de.joh.tnl.event;
 
 
 import de.joh.tnl.TomesAndLibs;
+import de.joh.tnl.api.item.CurioFamilies;
 import de.joh.tnl.api.item.DragonMagicRegistry;
 import de.joh.tnl.api.item.IDragonMagicItem;
 import de.joh.tnl.api.item.ScrollableItem;
@@ -60,6 +61,15 @@ public class ClientEventHandler {
                 dragonMagic.tooltipAddition(lines);
                 event.getToolTip().addAll(Math.min(1, event.getToolTip().size()), lines);
             }
+        }
+
+        /**
+         * Tells the player which curios cannot be worn together.
+         * @see CurioFamilies
+         */
+        @SubscribeEvent
+        public static void onCurioFamilyTooltip(ItemTooltipEvent event){
+            CurioFamilies.appendTooltip(event.getItemStack(), event.getToolTip());
         }
     }
 
