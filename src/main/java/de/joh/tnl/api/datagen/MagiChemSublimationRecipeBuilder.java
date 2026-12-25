@@ -4,8 +4,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +16,7 @@ import java.util.List;
  * @author Joh0210
  */
 public class MagiChemSublimationRecipeBuilder extends MagiChemRecipeBuilder<MagiChemSublimationRecipeBuilder> {
-    private static final ResourceLocation TYPE = new ResourceLocation(MAGICHEM, "sublimation");
+    private static final ResourceLocation TYPE = ResourceLocation.fromNamespaceAndPath(MAGICHEM, "sublimation");
     // Limits of MagiChem's own sublimation recipes
     private static final int MAX_WISDOM = 5;
     private static final int MAX_STAGES = 4;
@@ -63,7 +63,7 @@ public class MagiChemSublimationRecipeBuilder extends MagiChemRecipeBuilder<Magi
 
     public MagiChemSublimationRecipeBuilder items(ItemLike... items) {
         for (ItemLike item : items) {
-            currentStage().components().add(ForgeRegistries.ITEMS.getKey(item.asItem()));
+            currentStage().components().add(BuiltInRegistries.ITEM.getKey(item.asItem()));
         }
         return this;
     }

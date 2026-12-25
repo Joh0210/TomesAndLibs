@@ -9,22 +9,22 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.event.CurioChangeEvent;
-import top.theillusivec4.curios.api.event.CurioEquipEvent;
+import top.theillusivec4.curios.api.event.CurioCanEquipEvent;
 
 /**
  * These event handlers take care of processing events which are on the server and client. (No damage events)
  * Functions marked with @SubscribeEvent are called by the forge event bus handler.
  */
-@Mod.EventBusSubscriber(modid = TomesAndLibs.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = TomesAndLibs.MOD_ID)
 public class CommonEventHandler {
     @SubscribeEvent
     public static void onLivingEquipmentChange(LivingEquipmentChangeEvent event){
-        if(event.getSlot().getType() == EquipmentSlot.Type.ARMOR){
+        if(event.getSlot().getType() == EquipmentSlot.Type.HUMANOID_ARMOR){
             onEquipmentChange(event.getEntity(), event.getFrom(), event.getTo());
         }
     }
@@ -39,7 +39,7 @@ public class CommonEventHandler {
      * @see CurioFamilies
      */
     @SubscribeEvent
-    public static void onCurioEquip(CurioEquipEvent event){
+    public static void onCurioEquip(CurioCanEquipEvent event){
         CurioFamilies.eventHandleEquip(event);
     }
 

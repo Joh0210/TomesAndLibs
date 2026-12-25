@@ -1,7 +1,7 @@
 package de.joh.tnl.api.datagen;
 
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.List;
 import java.util.Set;
@@ -22,8 +22,8 @@ public final class DataGenValidation {
      * @param registersMethod where the registers are listed, named in the error message
      */
     public static void validateRegisters(String modId, String registersMethod, Set<ResourceLocation> registered,
-                                         Stream<? extends RegistryObject<?>> listed) {
-        Set<ResourceLocation> listedIds = listed.map(RegistryObject::getId).collect(Collectors.toSet());
+                                         Stream<? extends DeferredHolder<?, ?>> listed) {
+        Set<ResourceLocation> listedIds = listed.map(DeferredHolder::getId).collect(Collectors.toSet());
         List<ResourceLocation> missing = registered.stream()
                 .filter(id -> id.getNamespace().equals(modId) && !listedIds.contains(id))
                 .sorted()

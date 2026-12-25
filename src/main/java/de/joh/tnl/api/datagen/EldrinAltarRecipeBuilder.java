@@ -5,7 +5,7 @@ import com.google.gson.JsonObject;
 import com.mna.api.affinity.Affinity;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
-import net.minecraftforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -18,7 +18,7 @@ import java.util.Set;
  * @author Joh0210
  */
 public class EldrinAltarRecipeBuilder extends ItemOutputRecipeBuilder<EldrinAltarRecipeBuilder> {
-    private static final ResourceLocation TYPE = new ResourceLocation("mna", "eldrin-altar");
+    private static final ResourceLocation TYPE = ResourceLocation.fromNamespaceAndPath("mna", "eldrin-altar");
     // There are no Eldrin conduits for the other affinities
     private static final Set<Affinity> CORE_AFFINITIES = EnumSet.copyOf(List.of(Affinity.CoreSix()));
 

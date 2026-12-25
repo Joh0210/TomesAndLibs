@@ -1,50 +1,47 @@
 package de.joh.tnl.capabilities;
 
-import net.minecraft.core.Direction;
+import de.joh.tnl.TomesAndLibs;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
-import net.minecraftforge.common.capabilities.ICapabilityProvider;
-import net.minecraftforge.common.util.INBTSerializable;
-import net.minecraftforge.common.util.LazyOptional;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.attachment.IAttachmentHolder;
+import net.neoforged.neoforge.attachment.IAttachmentSerializer;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
-public class CurioBoostProvider implements ICapabilityProvider, INBTSerializable<CompoundTag> {
-    public static Capability<CurioBoost> CURIO_BOOST = CapabilityManager.get(new CapabilityToken<>() {
-    });
+/**
+ * Registers the data attachment that stores the {@link CurioBoost} of a player on the server:
+ * {@code player.getData(CurioBoostProvider.CURIO_BOOST)}. It is saved with the player and kept on death.
+ * @author Joh0210
+ */
+public final class CurioBoostProvider {
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
+            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, TomesAndLibs.MOD_ID);
 
-    private CurioBoost curioBoost = null;
-    private final LazyOptional<CurioBoost> optional = LazyOptional.of(this::createCurioBoost);
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<CurioBoost>> CURIO_BOOST =
+            ATTACHMENT_TYPES.register("curio_boost", () -> AttachmentType.builder(() -> new CurioBoost())
+                    .serialize(new Serializer())
+                    .copyOnDeath()
+                    .build());
 
-    private CurioBoost createCurioBoost() {
-        if(this.curioBoost == null){
-            this.curioBoost = new CurioBoost();
+    private CurioBoostProvider() {
+    }
+
+    private static class Serializer implements IAttachmentSerializer<CompoundTag, CurioBoost> {
+        @Override
+        public @NotNull CurioBoost read(@NotNull IAttachmentHolder holder, @NotNull CompoundTag tag, HolderLookup.@NotNull Provider provider) {
+            CurioBoost curioBoost = new CurioBoost();
+            curioBoost.loadNBT(tag);
+            return curioBoost;
         }
 
-        return this.curioBoost;
-    }
-
-    @NotNull
-    @Override
-    public <T> LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        if(cap == CURIO_BOOST){
-            return optional.cast();
+        @Override
+        public CompoundTag write(@NotNull CurioBoost curioBoost, HolderLookup.@NotNull Provider provider) {
+            CompoundTag nbt = new CompoundTag();
+            curioBoost.saveNBT(nbt);
+            return nbt;
         }
-
-        return LazyOptional.empty();
-    }
-
-    @Override
-    public CompoundTag serializeNBT() {
-        CompoundTag nbt = new CompoundTag();
-        createCurioBoost().saveNBT(nbt);
-        return nbt;
-    }
-
-    @Override
-    public void deserializeNBT(CompoundTag nbt) {
-        createCurioBoost().loadNBT(nbt);
     }
 }

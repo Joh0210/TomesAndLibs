@@ -1,6 +1,6 @@
 # Tomes and Libs
 
-A utility library for Minecraft Forge mods, specifically designed for **Dragon Magic and Relics** and **Factions and Curiosities**.
+A utility library for Minecraft NeoForge mods, specifically designed for **Dragon Magic and Relics** and **Factions and Curiosities**.
 
 ## Purpose
 This library allows developers to create "Dragon Magic Items" within various mods without requiring *Dragon Magic and Relics* as a hard dependency. It eliminates the need for complex proxies or boilerplate code, providing a streamlined API for cross-mod compatibility.

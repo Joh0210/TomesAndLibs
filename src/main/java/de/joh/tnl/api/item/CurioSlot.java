@@ -38,6 +38,6 @@ public enum CurioSlot {
      * @return the item tag that allows items in this slot
      */
     public TagKey<Item> getTag() {
-        return ItemTags.create(new ResourceLocation("curios", id));
+        return ItemTags.create(ResourceLocation.fromNamespaceAndPath("curios", id));
     }
 }

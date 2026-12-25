@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.util.List;
 
@@ -29,7 +29,7 @@ public abstract class ItemOutputRecipeBuilder<T extends ItemOutputRecipeBuilder<
 
     @Override
     protected void serializeOutput(JsonObject json) {
-        json.addProperty("output", ForgeRegistries.ITEMS.getKey(output).toString());
+        json.addProperty("output", BuiltInRegistries.ITEM.getKey(output).toString());
         json.addProperty("quantity", quantity);
     }
 

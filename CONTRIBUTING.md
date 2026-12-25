@@ -4,7 +4,7 @@ Welcome to the Contribution Guide for Tomes and Libs!
 <br>Thank you for your interest in improving the project — whether you're fixing bugs, adding features, or helping with documentation. Every contribution helps! 
 
 ## Requirements
-- [Java Development Kit](https://www.oracle.com/ae/java/technologies/downloads/) with Java 17 or higher.
+- [Java Development Kit](https://www.oracle.com/ae/java/technologies/downloads/) with Java 21 or higher.
 - Recommended is an IDE to make coding more enjoyable (I use [IntelliJ IDEA Community Edition](https://www.jetbrains.com/idea/download/?section=windows)).
 - The remaining configs and data are included in the Git.
 

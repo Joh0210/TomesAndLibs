@@ -12,9 +12,9 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.client.model.BakedModelWrapper;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -111,10 +111,7 @@ public class DragonMagicGlintModel extends BakedModelWrapper<BakedModel> {
         }
 
         private static RenderType glintRenderType(RenderType renderType, boolean direct) {
-            if (direct) {
-                return RenderType.glintDirect();
-            }
-            return Minecraft.useShaderTransparency() && renderType == Sheets.translucentItemSheet() ? RenderType.glintTranslucent() : RenderType.glint();
+            return !direct && Minecraft.useShaderTransparency() && renderType == Sheets.translucentItemSheet() ? RenderType.glintTranslucent() : RenderType.glint();
         }
     }
 }

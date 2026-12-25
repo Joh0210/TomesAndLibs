@@ -9,12 +9,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
 
 public interface IDragonMagicItem {
     String dragonMagicID();
@@ -25,11 +24,9 @@ public interface IDragonMagicItem {
                 return hasDragonMagic() && isEnabled();
             }
             else {
-                AtomicBoolean ret = new AtomicBoolean(false);
-                player.getCapability(CurioBoostProvider.CURIO_BOOST).ifPresent(magic -> {
-                    ret.set(magic.isEnabled() && !magic.isBlacklisted(dragonMagicID()));
-                });
-                return ret.get();
+                return player.getExistingData(CurioBoostProvider.CURIO_BOOST)
+                        .map(magic -> magic.isEnabled() && !magic.isBlacklisted(dragonMagicID()))
+                        .orElse(false);
             }
         }
 
@@ -70,7 +67,7 @@ public interface IDragonMagicItem {
                 combined.append(Component.translatable("tnl.dragonmagic.disabled").withStyle(ChatFormatting.DARK_RED));
             }
         } else {
-            combined.append(Component.translatable(this.dragonMagicID()).withStyle(style -> style.withFont(new ResourceLocation("minecraft", "alt"))).withStyle(ChatFormatting.GRAY));
+            combined.append(Component.translatable(this.dragonMagicID()).withStyle(style -> style.withFont(ResourceLocation.withDefaultNamespace("alt"))).withStyle(ChatFormatting.GRAY));
         }
         tooltip.add(combined);
     }

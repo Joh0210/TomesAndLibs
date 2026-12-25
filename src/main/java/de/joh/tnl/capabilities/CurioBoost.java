@@ -4,7 +4,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.world.entity.player.Player;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -31,12 +30,6 @@ public class CurioBoost {
 
     public boolean isBlacklisted(String element) {
         return this.blacklist.contains(element);
-    }
-
-    public void copyFrom(CurioBoost source, Player player) {
-        this.blacklist.clear();
-        this.blacklist.addAll(source.blacklist);
-        this.enabled = source.enabled;
     }
 
     public void saveNBT(CompoundTag compound) {

@@ -15,12 +15,12 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.InputEvent;
-import net.minecraftforge.client.event.ModelEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +30,7 @@ import java.util.List;
  * Functions marked with @SubscribeEvent are called by the forge event bus handler.
  */
 public class ClientEventHandler {
-    @Mod.EventBusSubscriber(modid = TomesAndLibs.MOD_ID, value = Dist.CLIENT)
+    @EventBusSubscriber(modid = TomesAndLibs.MOD_ID, value = Dist.CLIENT)
     public static class ClientForgeEvents{
         @SubscribeEvent
         public static void onMouseScroll(InputEvent.MouseScrollingEvent event){
@@ -38,8 +38,8 @@ public class ClientEventHandler {
                     && Minecraft.getInstance().player.getItemBySlot(EquipmentSlot.MAINHAND).getItem() instanceof ScrollableItem staff
                     && Minecraft.getInstance().player.isShiftKeyDown())
             {
-                ModMessages.sendToServer(new IncrementWeatherC2SPacket(event.getScrollDelta() < 0));
-                staff.incrementIterator(Minecraft.getInstance().player.getItemBySlot(EquipmentSlot.MAINHAND), event.getScrollDelta() < 0, Minecraft.getInstance().player);
+                ModMessages.sendToServer(new IncrementWeatherC2SPacket(event.getScrollDeltaY() < 0));
+                staff.incrementIterator(Minecraft.getInstance().player.getItemBySlot(EquipmentSlot.MAINHAND), event.getScrollDeltaY() < 0, Minecraft.getInstance().player);
                 event.setCanceled(true);
             }
         }
@@ -73,7 +73,7 @@ public class ClientEventHandler {
         }
     }
 
-    @Mod.EventBusSubscriber(modid = TomesAndLibs.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+    @EventBusSubscriber(modid = TomesAndLibs.MOD_ID, value = Dist.CLIENT)
     public static class ClientModEvents{
         /**
          * Wraps the item models of items of other mods with Dragon Magic, so they get the enchantment glint while the
@@ -82,7 +82,7 @@ public class ClientEventHandler {
         @SubscribeEvent
         public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event){
             DragonMagicRegistry.getExternal().forEach((itemId, dragonMagic) -> {
-                ModelResourceLocation location = new ModelResourceLocation(itemId, "inventory");
+                ModelResourceLocation location = ModelResourceLocation.inventory(itemId);
                 BakedModel model = event.getModels().get(location);
                 if (model == null) {
                     TomesAndLibs.LOGGER.warn("No item model found for " + itemId + ", it gets no Dragon Magic glint");

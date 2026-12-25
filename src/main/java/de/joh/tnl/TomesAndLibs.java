@@ -3,17 +3,15 @@ package de.joh.tnl;
 import com.mojang.logging.LogUtils;
 import de.joh.tnl.api.item.DragonMagicRegistry;
 import de.joh.tnl.api.item.IDragonMagicItem;
-import de.joh.tnl.networking.ModMessages;
+import de.joh.tnl.capabilities.CurioBoostProvider;
+import de.joh.tnl.init.DataComponentInit;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.slf4j.Logger;
-import software.bernie.geckolib.GeckoLib;
 
 /**
  * Main class of this mod, and initialization of some elements.
@@ -25,24 +23,20 @@ public class TomesAndLibs {
     public static TomesAndLibs instance;
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public TomesAndLibs() {
+    public TomesAndLibs(IEventBus eventBus) {
         instance = this;
 
-        GeckoLib.initialize();
-
-        IEventBus eventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        CurioBoostProvider.ATTACHMENT_TYPES.register(eventBus);
+        DataComponentInit.DATA_COMPONENTS.register(eventBus);
 
         eventBus.addListener(this::setup);
-
-        MinecraftForge.EVENT_BUS.register(this);
     }
 
     private void setup(final FMLCommonSetupEvent event){
-        event.enqueueWork(ModMessages::register);
-
         DragonMagicRegistry.getExternal().forEach((itemId, dragonMagic) -> {
-            Item item = ForgeRegistries.ITEMS.getValue(itemId);
-            if (item == null || item == Items.AIR) {
+            // Unknown items have the default value minecraft:air
+            Item item = BuiltInRegistries.ITEM.get(itemId);
+            if (item == Items.AIR) {
                 LOGGER.warn("Dragon Magic " + dragonMagic.dragonMagicID() + " was registered for the unknown item " + itemId);
             } else if (item instanceof IDragonMagicItem) {
                 LOGGER.warn("Dragon Magic " + dragonMagic.dragonMagicID() + " is ignored, because " + itemId + " has its own Dragon Magic");

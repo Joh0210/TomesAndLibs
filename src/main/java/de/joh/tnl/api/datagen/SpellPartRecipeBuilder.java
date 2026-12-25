@@ -5,12 +5,11 @@ import com.mna.api.spells.base.ISpellComponent;
 import com.mna.api.spells.parts.Shape;
 import com.mna.api.spells.parts.SpellEffect;
 import de.joh.tnl.TomesAndLibs;
-import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.data.ExistingFileHelper;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import java.util.List;
-import java.util.function.Consumer;
 
 /**
  * Builder for the recipes of the spell components ({@code mna:component}) and shapes ({@code mna:shape}) of Mana and
@@ -19,8 +18,8 @@ import java.util.function.Consumer;
  * @author Joh0210
  */
 public class SpellPartRecipeBuilder extends ItemAndPatternRecipeBuilder<SpellPartRecipeBuilder> {
-    private static final ResourceLocation COMPONENT_TYPE = new ResourceLocation("mna", "component");
-    private static final ResourceLocation SHAPE_TYPE = new ResourceLocation("mna", "shape");
+    private static final ResourceLocation COMPONENT_TYPE = ResourceLocation.fromNamespaceAndPath("mna", "component");
+    private static final ResourceLocation SHAPE_TYPE = ResourceLocation.fromNamespaceAndPath("mna", "shape");
 
     private final ISpellComponent output;
 
@@ -45,12 +44,12 @@ public class SpellPartRecipeBuilder extends ItemAndPatternRecipeBuilder<SpellPar
         return id;
     }
 
-    public void save(Consumer<FinishedRecipe> writer, ExistingFileHelper existingFileHelper) {
+    public void save(RecipeOutput writer, ExistingFileHelper existingFileHelper) {
         super.save(writer, outputId(), existingFileHelper);
     }
 
     @Override
-    public void save(Consumer<FinishedRecipe> writer, ResourceLocation id, ExistingFileHelper existingFileHelper) {
+    public void save(RecipeOutput writer, ResourceLocation id, ExistingFileHelper existingFileHelper) {
         if (!id.equals(outputId())) {
             throw new IllegalStateException(TomesAndLibs.MOD_ID + ": recipe " + id + " must have the ID of its spell part " + outputId());
         }

@@ -1,8 +1,8 @@
 package de.joh.tnl.api.item;
 
 import net.minecraft.world.item.Item;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -21,10 +21,10 @@ import java.util.function.Supplier;
  * <p>
  * Must be created before the curios are registered, i.e. declared above them:
  * <pre>{@code
- * public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
+ * public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, MOD_ID);
  * public static final CurioRegistry CURIOS = new CurioRegistry(ITEMS);
  *
- * public static final RegistryObject<Item> SOME_RING = CURIOS.register("some_ring", CurioSlot.RING, SomeRingItem::new);
+ * public static final DeferredHolder<Item, Item> SOME_RING = CURIOS.register("some_ring", CurioSlot.RING, SomeRingItem::new);
  * }</pre>
  * <p>
  * The registry also defines which curios of the mod cannot be worn together, see {@link CurioFamilies}.
@@ -35,9 +35,9 @@ public class CurioRegistry {
 
     private final DeferredRegister<Item> items;
     private final boolean uniqueByDefault;
-    private final Map<RegistryObject<Item>, CurioSlot> slots = new LinkedHashMap<>();
-    private final List<List<RegistryObject<Item>>> families = new ArrayList<>();
-    private final Set<RegistryObject<Item>> stackable = new LinkedHashSet<>();
+    private final Map<DeferredHolder<Item, Item>, CurioSlot> slots = new LinkedHashMap<>();
+    private final List<List<DeferredHolder<Item, Item>>> families = new ArrayList<>();
+    private final Set<DeferredHolder<Item, Item>> stackable = new LinkedHashSet<>();
 
     /**
      * Creates a registry whose curios can be worn several times, unless they are part of a {@link #family family}.
@@ -68,8 +68,8 @@ public class CurioRegistry {
     /**
      * Registers an item that can be equipped in the given Curios slot.
      */
-    public RegistryObject<Item> register(String name, CurioSlot slot, Supplier<? extends Item> item) {
-        RegistryObject<Item> curio = items.register(name, item);
+    public DeferredHolder<Item, Item> register(String name, CurioSlot slot, Supplier<? extends Item> item) {
+        DeferredHolder<Item, Item> curio = items.register(name, item);
         slots.put(curio, slot);
         return curio;
     }
@@ -80,7 +80,7 @@ public class CurioRegistry {
      * @see CurioFamilies
      */
     @SafeVarargs
-    public final void family(RegistryObject<Item>... family) {
+    public final void family(DeferredHolder<Item, Item>... family) {
         if (family.length < 2) {
             throw new IllegalArgumentException("A curio family needs at least two items");
         }
@@ -92,14 +92,14 @@ public class CurioRegistry {
      * @see CurioFamilies
      */
     @SafeVarargs
-    public final void stackable(RegistryObject<Item>... curios) {
+    public final void stackable(DeferredHolder<Item, Item>... curios) {
         Collections.addAll(stackable, curios);
     }
 
     /**
      * @return the Curios slot of every item that was registered with {@link #register}, in registration order
      */
-    public Map<RegistryObject<Item>, CurioSlot> getSlots() {
+    public Map<DeferredHolder<Item, Item>, CurioSlot> getSlots() {
         return Collections.unmodifiableMap(slots);
     }
 
@@ -107,11 +107,11 @@ public class CurioRegistry {
         return uniqueByDefault;
     }
 
-    List<List<RegistryObject<Item>>> getFamilies() {
+    List<List<DeferredHolder<Item, Item>>> getFamilies() {
         return Collections.unmodifiableList(families);
     }
 
-    Set<RegistryObject<Item>> getStackable() {
+    Set<DeferredHolder<Item, Item>> getStackable() {
         return Collections.unmodifiableSet(stackable);
     }
 }

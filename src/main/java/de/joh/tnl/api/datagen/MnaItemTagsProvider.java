@@ -12,9 +12,9 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.Nullable;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
@@ -30,7 +30,7 @@ import java.util.stream.Collectors;
  * @author Joh0210
  */
 public abstract class MnaItemTagsProvider extends ItemTagsProvider {
-    public static final TagKey<Item> RELICS = ItemTags.create(new ResourceLocation("mna", "relics"));
+    public static final TagKey<Item> RELICS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("mna", "relics"));
 
     protected MnaItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider,
                                   CompletableFuture<TagsProvider.TagLookup<Block>> blockTags, String modId,
@@ -41,7 +41,7 @@ public abstract class MnaItemTagsProvider extends ItemTagsProvider {
     /**
      * @param curioSlots see {@link CurioRegistry#getSlots()}
      */
-    protected void addCurioSlotTags(Map<RegistryObject<Item>, CurioSlot> curioSlots, Collection<Item> modItems) {
+    protected void addCurioSlotTags(Map<DeferredHolder<Item, Item>, CurioSlot> curioSlots, Collection<Item> modItems) {
         validateCurioSlots(curioSlots, modItems);
         curioSlots.forEach((item, slot) -> tag(slot.getTag()).add(item.get()));
     }
@@ -54,11 +54,11 @@ public abstract class MnaItemTagsProvider extends ItemTagsProvider {
      * A curio without a slot tag cannot be equipped. Curios that do not implement {@link ICurioItem} (effects handled by
      * events) cannot be recognized.
      */
-    private void validateCurioSlots(Map<RegistryObject<Item>, CurioSlot> curioSlots, Collection<Item> modItems) {
-        Set<Item> withSlot = curioSlots.keySet().stream().map(RegistryObject::get).collect(Collectors.toSet());
+    private void validateCurioSlots(Map<DeferredHolder<Item, Item>, CurioSlot> curioSlots, Collection<Item> modItems) {
+        Set<Item> withSlot = curioSlots.keySet().stream().map(DeferredHolder::get).collect(Collectors.toSet());
         List<String> problems = modItems.stream()
                 .filter(item -> item instanceof ICurioItem && !withSlot.contains(item))
-                .map(item -> ForgeRegistries.ITEMS.getKey(item) + " is an ICurioItem without a Curios slot, register it with CurioRegistry.register")
+                .map(item -> BuiltInRegistries.ITEM.getKey(item) + " is an ICurioItem without a Curios slot, register it with CurioRegistry.register")
                 .toList();
 
         if (!problems.isEmpty()) {

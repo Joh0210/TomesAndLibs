@@ -2,13 +2,14 @@ package de.joh.tnl.api.datagen;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -59,7 +60,7 @@ public abstract class ItemAndPatternRecipeBuilder<T extends ItemAndPatternRecipe
 
     public T items(ItemLike... items) {
         for (ItemLike item : items) {
-            inputs.add(new Input(ForgeRegistries.ITEMS.getKey(item.asItem()), false));
+            inputs.add(new Input(BuiltInRegistries.ITEM.getKey(item.asItem()), false));
         }
         return self();
     }
@@ -119,7 +120,7 @@ public abstract class ItemAndPatternRecipeBuilder<T extends ItemAndPatternRecipe
 
     @Override
     protected void validate(List<String> problems, ExistingFileHelper existingFileHelper) {
-        if (!ForgeRegistries.RECIPE_SERIALIZERS.containsKey(type())) {
+        if (!BuiltInRegistries.RECIPE_SERIALIZER.containsKey(type())) {
             problems.add("recipe serializer " + type() + " is not registered");
         }
         checkRange(problems, "tier", tier, MIN_TIER, MAX_TIER);
@@ -131,9 +132,9 @@ public abstract class ItemAndPatternRecipeBuilder<T extends ItemAndPatternRecipe
                 if (!isRegisteredItem(input.id())) {
                     problems.add("item " + input + " is not registered");
                 }
-            } else if (ForgeRegistries.ITEMS.containsKey(input.id())) {
+            } else if (BuiltInRegistries.ITEM.containsKey(input.id())) {
                 problems.add("tag " + input + " has the ID of an item, M&A would only accept that item");
-            } else if (!existingFileHelper.exists(input.id(), PackType.SERVER_DATA, ".json", "tags/items")) {
+            } else if (!existingFileHelper.exists(input.id(), PackType.SERVER_DATA, ".json", Registries.tagsDirPath(Registries.ITEM))) {
                 problems.add("tag " + input + " does not exist");
             }
         }
@@ -147,7 +148,7 @@ public abstract class ItemAndPatternRecipeBuilder<T extends ItemAndPatternRecipe
         }
         for (ResourceLocation pattern : patterns) {
             // Manaweave patterns are recipes of M&A
-            if (!existingFileHelper.exists(pattern, PackType.SERVER_DATA, ".json", "recipes")) {
+            if (!existingFileHelper.exists(pattern, PackType.SERVER_DATA, ".json", Registries.elementsDirPath(Registries.RECIPE))) {
                 problems.add("pattern " + pattern + " does not exist");
             }
         }

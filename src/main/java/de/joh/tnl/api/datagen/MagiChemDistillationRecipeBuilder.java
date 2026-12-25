@@ -3,8 +3,8 @@ package de.joh.tnl.api.datagen;
 import com.google.gson.JsonObject;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.util.ArrayList;
 import java.util.EnumSet;
@@ -17,7 +17,7 @@ import java.util.Set;
  * @author Joh0210
  */
 public class MagiChemDistillationRecipeBuilder extends MagiChemRecipeBuilder<MagiChemDistillationRecipeBuilder> {
-    private static final ResourceLocation TYPE = new ResourceLocation(MAGICHEM, "distillation_fabrication");
+    private static final ResourceLocation TYPE = ResourceLocation.fromNamespaceAndPath(MAGICHEM, "distillation_fabrication");
     private static final int DISTILL_ONLY = 6;
     // No recipe of MagiChem itself has more
     private static final int MAX_COMPONENTS = 5;
@@ -94,8 +94,8 @@ public class MagiChemDistillationRecipeBuilder extends MagiChemRecipeBuilder<Mag
 
     @Override
     protected void validate(List<String> problems, ExistingFileHelper existingFileHelper) {
-        if (!isRegisteredItem(ForgeRegistries.ITEMS.getKey(getObject()))) {
-            problems.add("object " + ForgeRegistries.ITEMS.getKey(getObject()) + " is not registered");
+        if (!isRegisteredItem(BuiltInRegistries.ITEM.getKey(getObject()))) {
+            problems.add("object " + BuiltInRegistries.ITEM.getKey(getObject()) + " is not registered");
         }
         checkRange(problems, "wisdom", wisdom, 0, DISTILL_ONLY);
         if (categories.isEmpty()) {

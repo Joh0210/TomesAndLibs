@@ -1,12 +1,8 @@
 package de.joh.tnl.api.item;
 
-import de.joh.tnl.TomesAndLibs;
-import net.minecraft.nbt.CompoundTag;
+import de.joh.tnl.init.DataComponentInit;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Allows the user to Change the Weather
@@ -18,35 +14,15 @@ public interface ScrollableItem {
 
     default int incrementIterator(ItemStack stack, boolean inverted, Player player){
         if(!player.level().isClientSide()){
-            AtomicInteger wildMagicIterator = new AtomicInteger(0);
-            AtomicBoolean isInverted = new AtomicBoolean(inverted);
-            if(stack.getTag() != null && stack.getTag().contains(TomesAndLibs.MOD_ID + "_iterator")){
-                wildMagicIterator.set(stack.getTag().getInt(TomesAndLibs.MOD_ID + "_iterator"));
-                stack.getTag().remove(TomesAndLibs.MOD_ID + "_iterator");
-            }
-
-            wildMagicIterator.set(adjustWildMagicIterator(wildMagicIterator.get() + (isInverted.get() ? -1 : +1), player));
-
-            CompoundTag nbtData = new CompoundTag();
-            nbtData.putInt(TomesAndLibs.MOD_ID + "_iterator", wildMagicIterator.get());
-            if(stack.getTag() == null){
-                stack.setTag(nbtData);
-            } else {
-                stack.getTag().merge(nbtData);
-            }
-
-            return stack.getTag().getInt(TomesAndLibs.MOD_ID + "_iterator");
+            int iterator = adjustWildMagicIterator(getIterator(stack) + (inverted ? -1 : +1), player);
+            stack.set(DataComponentInit.ITERATOR, iterator);
+            return iterator;
         }
         return 0;
     }
 
     default int getIterator(ItemStack stack){
-        if(stack.getTag() == null){
-            return 0;
-        }
-        else {
-            return stack.getTag().getInt(TomesAndLibs.MOD_ID + "_iterator");
-        }
+        return stack.getOrDefault(DataComponentInit.ITERATOR, 0);
     }
 
     default int adjustWildMagicIterator(int iterator, Player player){

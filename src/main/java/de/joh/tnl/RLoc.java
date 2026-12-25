@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 public class RLoc
 {
     public static ResourceLocation create(final String path) {
-        return new ResourceLocation(TomesAndLibs.MOD_ID, path);
+        return ResourceLocation.fromNamespaceAndPath(TomesAndLibs.MOD_ID, path);
     }
 }
 

@@ -8,7 +8,7 @@ import net.minecraft.world.level.ItemLike;
  * @author Joh0210
  */
 public class ManaweavingRecipeBuilder extends ItemOutputRecipeBuilder<ManaweavingRecipeBuilder> {
-    private static final ResourceLocation TYPE = new ResourceLocation("mna", "manaweaving-recipe");
+    private static final ResourceLocation TYPE = ResourceLocation.fromNamespaceAndPath("mna", "manaweaving-recipe");
 
     private ManaweavingRecipeBuilder(ItemLike output, int tier) {
         super(TYPE, output, tier, 9, 6);

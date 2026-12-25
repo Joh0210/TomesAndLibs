@@ -3,7 +3,7 @@ package de.joh.tnl.api.item;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -34,8 +34,7 @@ public final class DragonMagicRegistry {
             return dragonMagicItem;
         }
 
-        ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(item);
-        return itemId == null ? null : EXTERNAL.get(itemId);
+        return EXTERNAL.get(BuiltInRegistries.ITEM.getKey(item));
     }
 
     @Nullable

@@ -30,6 +30,6 @@ public final class ManaweavePatterns {
     }
 
     public static ResourceLocation pattern(String name) {
-        return new ResourceLocation("mna", "manaweave_patterns/" + name);
+        return ResourceLocation.fromNamespaceAndPath("mna", "manaweave_patterns/" + name);
     }
 }

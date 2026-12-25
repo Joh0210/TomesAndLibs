@@ -1,65 +1,40 @@
 package de.joh.tnl.networking;
 
-import de.joh.tnl.RLoc;
+import de.joh.tnl.TomesAndLibs;
 import de.joh.tnl.networking.packet.*;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /**
  * Communication between client and server with packages of this mod.
  * @author Joh0210
  */
+@EventBusSubscriber(modid = TomesAndLibs.MOD_ID)
 public class ModMessages {
-    private static SimpleChannel INSTANCE;
-    private static int packetId = 0;
+    private static final String PROTOCOL_VERSION = "1.0";
 
     /**
-     * Each massage has its own ID
-     * @return ID from this message
+     * The handlers are called on the main thread.
      */
-    private static int id(){
-        return packetId++;
+    @SubscribeEvent
+    public static void register(RegisterPayloadHandlersEvent event){
+        PayloadRegistrar registrar = event.registrar(PROTOCOL_VERSION);
+
+        registrar.playToClient(ToggleCurioBoostEnabledS2CPacket.TYPE, ToggleCurioBoostEnabledS2CPacket.STREAM_CODEC, ToggleCurioBoostEnabledS2CPacket::handle);
+        registrar.playToClient(ToggleCurioBoostStringS2CPacket.TYPE, ToggleCurioBoostStringS2CPacket.STREAM_CODEC, ToggleCurioBoostStringS2CPacket::handle);
+        registrar.playToServer(IncrementWeatherC2SPacket.TYPE, IncrementWeatherC2SPacket.STREAM_CODEC, IncrementWeatherC2SPacket::handle);
     }
 
-    public static void register(){
-        SimpleChannel net = NetworkRegistry.ChannelBuilder
-                .named(RLoc.create("messages"))
-                .networkProtocolVersion(() -> "1.0")
-                .clientAcceptedVersions(s -> true)
-                .serverAcceptedVersions(s -> true)
-                .simpleChannel();
-
-        INSTANCE = net;
-
-        net.messageBuilder(ToggleCurioBoostEnabledS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
-                .decoder(ToggleCurioBoostEnabledS2CPacket::new)
-                .encoder(ToggleCurioBoostEnabledS2CPacket::toBytes)
-                .consumerMainThread(ToggleCurioBoostEnabledS2CPacket::handle)
-                .add();
-
-        net.messageBuilder(ToggleCurioBoostStringS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
-                .decoder(ToggleCurioBoostStringS2CPacket::new)
-                .encoder(ToggleCurioBoostStringS2CPacket::toBytes)
-                .consumerMainThread(ToggleCurioBoostStringS2CPacket::handle)
-                .add();
-
-        net.messageBuilder(IncrementWeatherC2SPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
-                .decoder(IncrementWeatherC2SPacket::new)
-                .encoder((IncrementWeatherC2SPacket::toBytes))
-                .consumerMainThread(IncrementWeatherC2SPacket::handle)
-                .add();
+    public static void sendToServer(CustomPacketPayload message){
+        PacketDistributor.sendToServer(message);
     }
 
-    public static <MSG> void sendToServer(MSG message){
-        INSTANCE.sendToServer(message);
+    public static void sendToPlayer(CustomPacketPayload message, ServerPlayer player){
+        PacketDistributor.sendToPlayer(player, message);
     }
-
-    public static <MSG> void sendToPlayer(MSG message, ServerPlayer player){
-        INSTANCE.send(PacketDistributor.PLAYER.with(()->player), message);
-    }
-
-
 }

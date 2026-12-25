@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import org.jetbrains.annotations.Nullable;
 
 import java.io.IOException;
@@ -41,7 +41,7 @@ import java.util.zip.ZipFile;
  * dependencies {
  *     magichemData "curse.maven:magichem-982204:${magichem_version}"
  * }
- * legacyForge.runs.data.systemProperties.put('tnl.magichem_jar',
+ * neoForge.runs.data.systemProperties.put('tnl.magichem_jar',
  *         configurations.magichemData.elements.map { it.first().asFile.absolutePath })
  * }</pre>
  * Mods without MagiChem recipes need none of this, the jar is only read when a MagiChem recipe is validated.
@@ -76,18 +76,18 @@ public abstract class MagiChemRecipeBuilder<T extends MagiChemRecipeBuilder<T>> 
     protected abstract void addMateria(Materia materia);
 
     public T essentia(String name, int count) {
-        addMateria(new Materia(new ResourceLocation(MAGICHEM, "essentia_" + name), count));
+        addMateria(new Materia(ResourceLocation.fromNamespaceAndPath(MAGICHEM, "essentia_" + name), count));
         return self();
     }
 
     public T admixture(String name, int count) {
-        addMateria(new Materia(new ResourceLocation(MAGICHEM, "admixture_" + name), count));
+        addMateria(new Materia(ResourceLocation.fromNamespaceAndPath(MAGICHEM, "admixture_" + name), count));
         return self();
     }
 
     protected JsonObject serializeObject(@Nullable Integer count) {
         JsonObject json = new JsonObject();
-        json.addProperty("item", ForgeRegistries.ITEMS.getKey(object).toString());
+        json.addProperty("item", BuiltInRegistries.ITEM.getKey(object).toString());
         if (count != null) {
             json.addProperty("count", count);
         }
@@ -149,7 +149,7 @@ public abstract class MagiChemRecipeBuilder<T extends MagiChemRecipeBuilder<T>> 
             for (ZipEntry entry : Collections.list(jar.entries())) {
                 String name = entry.getName();
                 if (name.startsWith(modelFolder) && name.endsWith(".json") && name.indexOf('/', modelFolder.length()) < 0) {
-                    items.add(new ResourceLocation(MAGICHEM, name.substring(modelFolder.length(), name.length() - ".json".length())));
+                    items.add(ResourceLocation.fromNamespaceAndPath(MAGICHEM, name.substring(modelFolder.length(), name.length() - ".json".length())));
                 }
             }
         } catch (IOException e) {
@@ -169,7 +169,7 @@ public abstract class MagiChemRecipeBuilder<T extends MagiChemRecipeBuilder<T>> 
         try (Reader reader = new InputStreamReader(jar.getInputStream(entry), StandardCharsets.UTF_8)) {
             JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
             for (JsonElement element : GsonHelper.getAsJsonArray(json, arrayName)) {
-                materia.add(new ResourceLocation(MAGICHEM, prefix + GsonHelper.getAsString(element.getAsJsonObject(), "name")));
+                materia.add(ResourceLocation.fromNamespaceAndPath(MAGICHEM, prefix + GsonHelper.getAsString(element.getAsJsonObject(), "name")));
             }
         }
     }

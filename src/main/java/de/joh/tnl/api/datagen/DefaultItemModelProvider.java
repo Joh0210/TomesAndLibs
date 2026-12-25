@@ -4,11 +4,11 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.client.model.generators.ItemModelProvider;
-import net.minecraftforge.client.model.generators.ModelFile;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.Objects;
 import java.util.stream.Stream;
@@ -29,23 +29,23 @@ public abstract class DefaultItemModelProvider extends ItemModelProvider {
     /**
      * Must be called after the special models, it skips every item that already has a model.
      */
-    protected void defaultModels(Stream<RegistryObject<Item>> items) {
+    protected void defaultModels(Stream<DeferredHolder<Item, Item>> items) {
         items.filter(item -> !generatedModels.containsKey(item.getId().withPrefix(ITEM_FOLDER + "/")))
                 .forEach(item -> defaultItem(item.get()));
     }
 
     protected void defaultItem(Item item) {
-        ResourceLocation id = Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(item));
+        ResourceLocation id = Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item));
 
         if (item instanceof BlockItem blockItem) {
-            ResourceLocation blockId = Objects.requireNonNull(ForgeRegistries.BLOCKS.getKey(blockItem.getBlock()));
+            ResourceLocation blockId = Objects.requireNonNull(BuiltInRegistries.BLOCK.getKey(blockItem.getBlock()));
             withExistingParent(id.getPath(), blockId.withPrefix(BLOCK_FOLDER + "/"));
         } else {
             basicItem(id);
         }
     }
 
-    protected void handheldItem(RegistryObject<Item> item) {
+    protected void handheldItem(DeferredHolder<Item, Item> item) {
         ResourceLocation id = item.getId();
         getBuilder(id.getPath())
                 .parent(HANDHELD)

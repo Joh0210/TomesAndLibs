@@ -5,13 +5,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.util.Lazy;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.common.util.Lazy;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
-import top.theillusivec4.curios.api.event.CurioEquipEvent;
+import top.theillusivec4.curios.api.event.CurioCanEquipEvent;
 
 import java.util.HashMap;
 import java.util.List;
@@ -32,7 +32,7 @@ public final class CurioFamilies {
     /**
      * The family of every curio that cannot be worn twice, built on first use (after the items are registered).
      */
-    private static final Lazy<Map<Item, List<Item>>> FAMILY_OF = Lazy.concurrentOf(CurioFamilies::buildFamilies);
+    private static final Lazy<Map<Item, List<Item>>> FAMILY_OF = Lazy.of(CurioFamilies::buildFamilies);
 
     private CurioFamilies() {
     }
@@ -40,8 +40,8 @@ public final class CurioFamilies {
     private static Map<Item, List<Item>> buildFamilies() {
         Map<Item, List<Item>> familyOf = new HashMap<>();
         for (CurioRegistry registry : CurioRegistry.getAll()) {
-            for (List<RegistryObject<Item>> family : registry.getFamilies()) {
-                List<Item> items = family.stream().map(RegistryObject::get).toList();
+            for (List<DeferredHolder<Item, Item>> family : registry.getFamilies()) {
+                List<Item> items = family.stream().map(DeferredHolder::get).toList();
                 for (Item item : items) {
                     if (familyOf.put(item, items) != null) {
                         throw new IllegalStateException("Curio " + item + " is listed in more than one family");
@@ -54,7 +54,7 @@ public final class CurioFamilies {
             if (!registry.isUniqueByDefault()) {
                 continue;
             }
-            for (RegistryObject<Item> curio : registry.getSlots().keySet()) {
+            for (DeferredHolder<Item, Item> curio : registry.getSlots().keySet()) {
                 if (!registry.getStackable().contains(curio)) {
                     familyOf.putIfAbsent(curio.get(), List.of(curio.get()));
                 }
@@ -76,7 +76,7 @@ public final class CurioFamilies {
      * Denies putting a curio into a slot while another slot holds a curio of its family. The slot the curio is put
      * into is skipped, so it can still replace a curio of its family there.
      */
-    public static void eventHandleEquip(CurioEquipEvent event) {
+    public static void eventHandleEquip(CurioCanEquipEvent event) {
         SlotContext target = event.getSlotContext();
         List<Item> family = getFamily(event.getStack());
         if (family.isEmpty() || target.cosmetic()) {
@@ -90,7 +90,7 @@ public final class CurioFamilies {
                 .orElse(false);
 
         if (familyWorn) {
-            event.setResult(Event.Result.DENY);
+            event.setEquipResult(TriState.FALSE);
         }
     }
 
